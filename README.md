@@ -15,7 +15,7 @@ Composition is over MCP protocol boundaries only.
 ## Federated search
 
 Use the `federate` command with publishers that implement
-[Dirstral search shares v1](https://github.com/dirstral/dirstral-spec/tree/issue-1111-federated-shares/spec/shares/v1).
+[Dirstral search shares v1](https://github.com/dirstral/dirstral-spec/tree/main/spec/shares/v1).
 Every publisher receives the terms of a search that includes it. Only select
 trusted peers and keep the peer configuration under operator control.
 Use the loopback UI on a trusted single-user machine. Local processes can
