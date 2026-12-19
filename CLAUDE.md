@@ -110,3 +110,8 @@ Release artifacts are produced by GoReleaser (`.goreleaser.yml`): project
 - URL resolution prefers a healthy managed local host when the configured MCP
   URL is empty or loopback; an explicit `--mcp` override always wins.
 - All tests live under `tests/dirstral`; do not add `*_test.go` under `cmd/` or `internal/`.
+
+The federate command composes only the separately versioned search share
+endpoint. Its optional web interface is embedded from internal/app/federation.html.
+Run the three-publisher acceptance check described in README.md when changing
+ranking, grant handling, or transport.
