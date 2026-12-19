@@ -1,0 +1,68 @@
+{
+  "wire": {
+    "name": "North Sea Wire",
+    "license": "Editorial review",
+    "assets": {
+      "wind": {
+        "title": "North Sea offshore wind auction postponed",
+        "text": "The North Sea offshore wind auction will move from June to September. Bidders asked for a revised schedule after Haven Port delayed the expansion of its turbine assembly quay. Contracts for the first 48 turbines remain open."
+      },
+      "hearing": {
+        "title": "Fishing crews question port expansion",
+        "text": "At the public hearing on port expansion, fishing crews requested a separate channel for small boats. A coastal pilot presented footage of supply vessels crossing their route at dawn. The council asked for a revised chart by Friday."
+      },
+      "bulletin": {
+        "title": "Winter construction pause",
+        "text": "The winter construction pause starts on 1 December. Offshore wind contractors will suspend pile driving until 1 March to reduce underwater noise near the porpoise feeding grounds."
+      },
+      "cable": {
+        "title": "Islanders request a new cable route",
+        "text": "Island residents want the offshore wind export cable to pass under the ferry road. The existing route cuts across two dunes. An independent surveyor will compare both options next month."
+      }
+    }
+  },
+  "port": {
+    "name": "Haven Port Archive",
+    "license": "Permission required",
+    "assets": {
+      "hearing": {
+        "title": "Port expansion hearing minutes",
+        "text": "The port expansion hearing opened at 18:30 in Haven Town Hall. The harbour master agreed to keep the eastern channel open to fishing boats. A vote on the offshore wind assembly quay was deferred until the revised traffic plan arrives."
+      },
+      "quay": {
+        "title": "Offshore wind assembly quay",
+        "text": "Haven Port will extend the west quay by 320 metres for North Sea offshore wind installation vessels. Engineers proposed two cranes and a reinforced storage area for turbine blades. The first berth is scheduled to reopen in April."
+      },
+      "bulletin": {
+        "title": "Winter construction pause",
+        "text": "The winter construction pause starts on 1 December. Offshore wind contractors will suspend pile driving until 1 March to reduce underwater noise near the porpoise feeding grounds."
+      },
+      "ferry": {
+        "title": "Ferry service during construction",
+        "text": "Passenger ferries will leave from the south pier during port expansion. A free shuttle will connect the station to the temporary landing every 20 minutes. The bicycle crossing remains open."
+      }
+    }
+  },
+  "marine": {
+    "name": "Tidal Field Lab",
+    "license": "Research use",
+    "assets": {
+      "monitoring": {
+        "title": "Harbour porpoise monitoring protocol",
+        "text": "The porpoise monitoring team placed six hydrophones around the offshore wind site. Each records ten minutes of underwater sound every hour. Researchers will compare click rates during construction with recordings from a quieter reef."
+      },
+      "wind": {
+        "title": "North Sea offshore wind wildlife survey",
+        "text": "Survey crews counted 42 seals and 17 harbour porpoises along the North Sea offshore wind corridor. Most sightings clustered near the shallow western bank. A second survey will cover the cable route after the spring tide."
+      },
+      "hearing": {
+        "title": "Marine evidence for the public hearing",
+        "text": "The lab submitted porpoise monitoring records to the port expansion hearing. Two sensors recorded higher noise levels near the east channel during the vessel trial. The team recommends a slower approach speed at night."
+      },
+      "birds": {
+        "title": "Migrating birds at the eastern sandbank",
+        "text": "Observers logged 380 red knots on the eastern sandbank before high tide. The flock moved inland when a survey boat approached. A new observation point will keep crews farther from the roost."
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "peers": [
+    {
+      "id": "wire",
+      "name": "North Sea Wire",
+      "publisher": "wire",
+      "share": "public",
+      "endpoint": "https://wire.example.org/shares/public/mcp",
+      "token_env": "WIRE_TOKEN"
+    },
+    {
+      "id": "port",
+      "name": "Haven Port Archive",
+      "publisher": "port",
+      "share": "public",
+      "endpoint": "https://port.example.org/shares/public/mcp",
+      "token_env": "PORT_TOKEN"
+    },
+    {
+      "id": "marine",
+      "name": "Tidal Field Lab",
+      "publisher": "marine",
+      "share": "public",
+      "endpoint": "https://marine.example.org/shares/public/mcp",
+      "token_env": "MARINE_TOKEN"
+    }
+  ]
+}

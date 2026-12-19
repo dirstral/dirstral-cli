@@ -91,6 +91,7 @@ func newRootCommand(cfg config.Config) *cobra.Command {
 	root.AddCommand(newVoiceCommand(cfg))
 	root.AddCommand(newServerCommand(cfg))
 	root.AddCommand(newManifestCommand(cfg))
+	root.AddCommand(newFederateCommand())
 	return root
 }
 
