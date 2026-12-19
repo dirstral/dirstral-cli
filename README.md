@@ -24,7 +24,7 @@ requires an explicit, nonempty list of peer IDs in `across`.
 
 ### Try three archives
 
-With this checkout and the matching dir2mcp feature branch side by side,
+With this checkout and a sibling dir2mcp checkout supporting search shares v1,
 Go 1.26.12+ and Python 3.8+, run from this directory:
 
 ```sh
@@ -35,6 +35,9 @@ export PATH="$PWD/../bin:$PATH"
 python3 examples/federation/run.py --check
 python3 examples/federation/run.py
 ```
+
+The `--check` run exits with a nonzero status on failure or interruption.
+Run without `--check` to leave the demo running for interactive use.
 
 Open [the local coordinator](http://127.0.0.1:8090). Search for **North Sea
 offshore wind**. Expand **Winter construction pause** to compare the same

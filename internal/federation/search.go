@@ -111,7 +111,7 @@ func Load(path string, timeout time.Duration) (*Coordinator, error) {
 	}
 	seen := make(map[string]bool)
 	seenTokens := make(map[string]bool)
-	if admin := os.Getenv("DIR2MCP_AUTH_TOKEN"); admin != "" {
+	if admin := strings.TrimSpace(os.Getenv("DIR2MCP_AUTH_TOKEN")); admin != "" {
 		seenTokens[admin] = true
 	}
 	for i, p := range config.Peers {

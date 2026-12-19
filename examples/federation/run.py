@@ -346,7 +346,8 @@ def main():
         with tempfile.TemporaryDirectory(prefix="dirstral-") as work, contextlib.ExitStack() as cleanup:
             run(args, Path(work).resolve(), cleanup)
     except KeyboardInterrupt:
-        pass
+        if args.check:
+            raise SystemExit(130) from None
 
 
 if __name__ == "__main__":

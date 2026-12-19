@@ -3,7 +3,9 @@ package test
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -239,7 +241,7 @@ func TestFederationLocalAPI(t *testing.T) {
 		{"other.invalid", "", "application/json", body, 403},
 		{addr, "", "text/plain", body, 415},
 		{addr, "", "application/json", body + "{}", 400},
-		{addr, "", "application/json", `{"endpoint":"https://other.invalid","query":"x"}`, 400},
+		{addr, "", "application/json", `{"query":"x","across":["p0"],"endpoint":"https://other.invalid"}`, 400},
 		{addr, "", "application/json", `{"query":"x","across":[]}`, 400},
 		{addr, "", "application/json", `{"query":"x"}`, 400},
 		{addr, "", "application/json", `{"query":"x","across":null}`, 400},
@@ -269,8 +271,37 @@ func TestFederationCredentialsArePerPeer(t *testing.T) {
 		t.Error("reused peer credential accepted")
 	}
 	t.Setenv("ARCHIVE_1", "")
-	t.Setenv("DIR2MCP_AUTH_TOKEN", os.Getenv("ARCHIVE_0"))
-	if _, err := federation.Load(path, time.Second); err == nil {
-		t.Error("administrator credential accepted")
+	for _, admin := range []string{os.Getenv("ARCHIVE_0"), " \t" + os.Getenv("ARCHIVE_0") + "\n"} {
+		t.Setenv("DIR2MCP_AUTH_TOKEN", admin)
+		if _, err := federation.Load(path, time.Second); err == nil {
+			t.Error("administrator credential accepted")
+		}
+	}
+}
+
+type failingReportWriter struct {
+	remaining int
+}
+
+func (w *failingReportWriter) Write(p []byte) (int, error) {
+	w.remaining--
+	if w.remaining < 0 {
+		return 0, io.ErrClosedPipe
+	}
+	return len(p), nil
+}
+
+func TestFederationReportStopsOnWriteFailure(t *testing.T) {
+	result := federation.Result{
+		Peers:   []federation.PeerStatus{{ID: "p0"}},
+		Partial: true,
+		Hits:    []federation.Hit{{Title: "Bulletin", Sources: []federation.Source{{Peer: "p0"}}}},
+	}
+	// Fail at the ranking, peer, coverage, hit and citation lines in turn.
+	for line := 0; line < 5; line++ {
+		w := &failingReportWriter{remaining: line}
+		if err := app.WriteFederationReport(w, result); !errors.Is(err, io.ErrClosedPipe) || w.remaining != -1 {
+			t.Fatalf("report failed to stop at line %d: remaining=%d err=%v", line+1, w.remaining, err)
+		}
 	}
 }

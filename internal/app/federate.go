@@ -62,22 +62,7 @@ func newFederateCommand() *cobra.Command {
 			if asJSON {
 				return json.NewEncoder(cmd.OutOrStdout()).Encode(result)
 			}
-			_, _ = fmt.Fprintln(cmd.OutOrStdout(), "Ranking:", result.Ranking)
-			for _, p := range result.Peers {
-				_, _ = fmt.Fprintf(cmd.OutOrStdout(), "%s  %s  %d hits  %d ms\n", p.ID, p.Status, p.Count, p.ElapsedMS)
-			}
-			if result.Partial {
-				_, _ = fmt.Fprintln(cmd.OutOrStdout(), "Partial coverage. See peer status above.")
-			}
-			for i, h := range result.Hits {
-				_, _ = fmt.Fprintf(cmd.OutOrStdout(), "\n%d. %s (%.3f)\n%s\n", i+1, plain(h.Title), h.Score, plain(h.Snippet))
-				for _, source := range h.Sources {
-					span, _ := json.Marshal(source.Span)
-					_, _ = fmt.Fprintf(cmd.OutOrStdout(), "  [%s] %s/%s/%s@%s %s %s  %s • %s\n", source.Peer, source.Publisher, source.Share,
-						plain(source.AssetID), plain(source.Revision), plain(source.RepType), span, plain(source.Owner), plain(source.License))
-				}
-			}
-			return nil
+			return WriteFederationReport(cmd.OutOrStdout(), result)
 		},
 	}
 	cmd.Flags().StringVar(&path, "peers", "", "Trusted JSON peer configuration")
@@ -88,6 +73,39 @@ func newFederateCommand() *cobra.Command {
 	cmd.Flags().StringVar(&tei, "tei", "", "Optional local TEI /rerank URL. Sends query, approved titles and excerpts to a loopback cross-encoder")
 	cmd.Flags().StringVar(&listen, "listen", "", "Serve the search UI on a numeric loopback address, e.g. 127.0.0.1:8090")
 	return cmd
+}
+
+// WriteFederationReport prints a text report and stops on the first write error.
+func WriteFederationReport(out io.Writer, result federation.Result) error {
+	if _, err := fmt.Fprintln(out, "Ranking:", result.Ranking); err != nil {
+		return err
+	}
+	for _, p := range result.Peers {
+		if _, err := fmt.Fprintf(out, "%s  %s  %d hits  %d ms\n", p.ID, p.Status, p.Count, p.ElapsedMS); err != nil {
+			return err
+		}
+	}
+	if result.Partial {
+		if _, err := fmt.Fprintln(out, "Partial coverage. See peer status above."); err != nil {
+			return err
+		}
+	}
+	for i, h := range result.Hits {
+		if _, err := fmt.Fprintf(out, "\n%d. %s (%.3f)\n%s\n", i+1, plain(h.Title), h.Score, plain(h.Snippet)); err != nil {
+			return err
+		}
+		for _, source := range h.Sources {
+			span, err := json.Marshal(source.Span)
+			if err != nil {
+				return err
+			}
+			if _, err := fmt.Fprintf(out, "  [%s] %s/%s/%s@%s %s %s  %s • %s\n", source.Peer, source.Publisher, source.Share,
+				plain(source.AssetID), plain(source.Revision), plain(source.RepType), span, plain(source.Owner), plain(source.License)); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
 }
 
 // Peer-supplied values must not inject control sequences into a terminal.
@@ -114,7 +132,10 @@ func serveFederation(ctx context.Context, c *federation.Coordinator, addr string
 		ReadTimeout: 10 * time.Second, WriteTimeout: 75 * time.Second, IdleTimeout: 30 * time.Second,
 		BaseContext: func(net.Listener) context.Context { return ctx },
 	}
-	_, _ = fmt.Fprintf(out, "Dirstral search at http://%s/\n", ln.Addr())
+	if _, err := fmt.Fprintf(out, "Dirstral search at http://%s/\n", ln.Addr()); err != nil {
+		_ = ln.Close()
+		return err
+	}
 	stop := context.AfterFunc(ctx, func() { _ = server.Close() })
 	defer stop()
 	if err := server.Serve(ln); !errors.Is(err, http.ErrServerClosed) {
