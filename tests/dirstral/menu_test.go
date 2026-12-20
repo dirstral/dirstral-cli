@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dirstral/dirstral-cli/internal/app"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
+	"github.com/elsefind/elsefind-cli/internal/app"
 )
 
 func TestStartMenuItemsOrder(t *testing.T) {
@@ -32,7 +32,7 @@ func TestChooseTierByWidth(t *testing.T) {
 
 func TestRenderLogoThreeTiers(t *testing.T) {
 	// Compact: plain text
-	if got := app.RenderLogo(50); !strings.Contains(got, app.CompactLogoText) {
+	if got := app.RenderLogo(50); !strings.Contains(got, "ELSEFIND") {
 		t.Fatalf("expected compact logo text for narrow width")
 	}
 	// Medium: block letters with folder+star

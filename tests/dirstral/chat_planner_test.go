@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dirstral/dirstral-cli/internal/chat"
-	"github.com/dirstral/dirstral-cli/internal/protocol"
+	"github.com/elsefind/elsefind-cli/internal/chat"
+	"github.com/elsefind/elsefind-cli/internal/protocol"
 )
 
 func TestPlannerModelProfileAffectsStrategyAndSynthesis(t *testing.T) {

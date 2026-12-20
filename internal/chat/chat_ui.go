@@ -7,9 +7,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/dirstral/dirstral-cli/internal/mcp"
-	"github.com/dirstral/dirstral-cli/internal/protocol"
-	"github.com/dirstral/dirstral-cli/internal/ui"
+	"github.com/elsefind/elsefind-cli/internal/mcp"
+	"github.com/elsefind/elsefind-cli/internal/protocol"
+	"github.com/elsefind/elsefind-cli/internal/ui"
 	"github.com/charmbracelet/bubbles/spinner"
 	"github.com/charmbracelet/bubbles/textinput"
 	"github.com/charmbracelet/bubbles/viewport"

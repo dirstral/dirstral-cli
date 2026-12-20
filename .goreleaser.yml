@@ -1,7 +1,11 @@
-project_name: dirstral-cli
+version: 2
+project_name: elsefind-cli
 release:
   prerelease: auto
 builds:
+  - id: elsefind
+    main: ./cmd/elsefind
+    binary: elsefind
   - id: dirstral
     main: ./cmd/dirstral
     binary: dirstral

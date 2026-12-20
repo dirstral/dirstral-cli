@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/dirstral/dirstral-cli/internal/ui"
+	"github.com/elsefind/elsefind-cli/internal/ui"
 	"github.com/charmbracelet/lipgloss"
 )
 

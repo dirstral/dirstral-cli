@@ -11,9 +11,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dirstral/dirstral-cli/internal/chat"
-	"github.com/dirstral/dirstral-cli/internal/mcp"
-	"github.com/dirstral/dirstral-cli/internal/protocol"
+	"github.com/elsefind/elsefind-cli/internal/chat"
+	"github.com/elsefind/elsefind-cli/internal/mcp"
+	"github.com/elsefind/elsefind-cli/internal/protocol"
 )
 
 func decodeEvents(t *testing.T, data []byte) []map[string]any {

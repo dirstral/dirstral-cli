@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dirstral/dirstral-cli/internal/mcp"
-	"github.com/dirstral/dirstral-cli/internal/protocol"
+	"github.com/elsefind/elsefind-cli/internal/mcp"
+	"github.com/elsefind/elsefind-cli/internal/protocol"
 )
 
 func TestMCPClientStdioInitializeAndCall(t *testing.T) {

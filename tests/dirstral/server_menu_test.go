@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dirstral/dirstral-cli/internal/app"
+	"github.com/elsefind/elsefind-cli/internal/app"
 	tea "github.com/charmbracelet/bubbletea"
 )
 

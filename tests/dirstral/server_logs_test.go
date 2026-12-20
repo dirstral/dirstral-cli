@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/dirstral/dirstral-cli/internal/app"
-	"github.com/dirstral/dirstral-cli/internal/host"
+	"github.com/elsefind/elsefind-cli/internal/app"
+	"github.com/elsefind/elsefind-cli/internal/host"
 )
 
 func TestTailLogLinesKeepsLastN(t *testing.T) {

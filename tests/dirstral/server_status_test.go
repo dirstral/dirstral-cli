@@ -14,8 +14,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dirstral/dirstral-cli/internal/host"
-	"github.com/dirstral/dirstral-cli/internal/protocol"
+	"github.com/elsefind/elsefind-cli/internal/host"
+	"github.com/elsefind/elsefind-cli/internal/protocol"
 )
 
 func TestComputeMCPURLDeterministic(t *testing.T) {

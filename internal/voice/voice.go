@@ -17,8 +17,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dirstral/dirstral-cli/internal/mcp"
-	"github.com/dirstral/dirstral-cli/internal/protocol"
+	"github.com/elsefind/elsefind-cli/internal/mcp"
+	"github.com/elsefind/elsefind-cli/internal/protocol"
 	tea "github.com/charmbracelet/bubbletea"
 )
 

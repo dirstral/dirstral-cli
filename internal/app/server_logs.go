@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dirstral/dirstral-cli/internal/host"
+	"github.com/elsefind/elsefind-cli/internal/host"
 	"github.com/charmbracelet/bubbles/viewport"
 	tea "github.com/charmbracelet/bubbletea"
 )

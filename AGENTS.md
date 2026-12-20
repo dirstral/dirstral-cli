@@ -15,15 +15,16 @@ Operational guide for coding agents working in this repository.
 
 ## Project summary
 
-dirstral-cli is a single-binary (`dirstral`) terminal client and orchestrator
-for Dirstral MCP servers, built with Cobra + Bubble Tea. It provides chat and
+Elsefind CLI is a terminal client for independent archives, built with
+Cobra + Bubble Tea. The `elsefind` and legacy `dirstral` commands share
+the same implementation and configuration. It provides chat and
 voice workflows over MCP (stdio / streamable-http), manages a local MCP server
 (`dir2mcp`), probes remote MCP endpoints, prints capability manifests, and
 ships an interactive TUI with a settings editor.
 
 ## Repo map
 
-- `cmd/dirstral` - binary entrypoint
+- `cmd/elsefind`, `cmd/dirstral` - primary and compatibility entrypoints
 - `internal/app` - Cobra root command, subcommands, interactive TUI menus/screens
 - `internal/config` - config precedence, validation, and provenance (`config.toml`, `.env`/`.env.local`, env)
 - `internal/settings` - interactive settings editor (Bubble Tea)
@@ -103,7 +104,7 @@ and `smoke` on every push/PR to `main`.
 
 ## Important behavior notes
 
-- Usage/help: running `dirstral` with no subcommand opens the interactive TUI
+- Usage/help: running `elsefind` with no subcommand opens the interactive TUI
   menu; use `--help` (Cobra) for usage text.
 - Config precedence: env var → `.env.local` → `.env` → `config.toml` → default.
 - Defaults: listen `127.0.0.1:8087`, MCP path `/mcp`, MCP URL

@@ -33,7 +33,7 @@ func StartMenuConfig() MenuConfig {
 			{Label: string(ChoiceChat), Description: "Text chat with MCP tools", Value: string(ChoiceChat)},
 			{Label: string(ChoiceVoice), Description: "Voice-powered agent loop", Value: string(ChoiceVoice)},
 			{Label: "MCP Server", Description: "Manage local server and probe remote MCP", Value: string(ChoiceServer)},
-			{Label: string(ChoiceSettings), Description: "Configure dirstral", Value: string(ChoiceSettings)},
+			{Label: string(ChoiceSettings), Description: "Configure Elsefind", Value: string(ChoiceSettings)},
 			{Label: string(ChoiceQuit), Description: "Quit", Value: string(ChoiceQuit)},
 		},
 		ShowLogo: true,

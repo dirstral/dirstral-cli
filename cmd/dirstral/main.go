@@ -1,14 +1,15 @@
+// Command dirstral preserves the original executable name and usage text.
 package main
 
 import (
 	"fmt"
 	"os"
 
-	"github.com/dirstral/dirstral-cli/internal/app"
+	"github.com/elsefind/elsefind-cli/internal/app"
 )
 
 func main() {
-	if err := app.Execute(); err != nil {
+	if err := app.Execute("dirstral"); err != nil {
 		fmt.Fprintln(os.Stderr, "Error:", err)
 		os.Exit(1)
 	}

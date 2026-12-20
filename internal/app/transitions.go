@@ -3,7 +3,7 @@ package app
 import (
 	"time"
 
-	"github.com/dirstral/dirstral-cli/internal/ui"
+	"github.com/elsefind/elsefind-cli/internal/ui"
 	tea "github.com/charmbracelet/bubbletea"
 )
 

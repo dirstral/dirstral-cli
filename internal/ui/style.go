@@ -1,4 +1,4 @@
-// Package ui provides shared terminal styling for all dirstral modes.
+// Package ui provides shared terminal styling for all Elsefind modes.
 package ui
 
 import (

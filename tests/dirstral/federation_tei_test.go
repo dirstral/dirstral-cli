@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dirstral/dirstral-cli/internal/federation"
+	"github.com/elsefind/elsefind-cli/internal/federation"
 )
 
 func TestFederationLocalCrossEncoder(t *testing.T) {
