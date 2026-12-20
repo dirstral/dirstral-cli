@@ -2,8 +2,8 @@
 
 ## Project
 
-dirstral-cli is a terminal-first Go client and orchestrator for Dirstral MCP
-servers. It ships a single `dirstral` binary that drives chat and voice
+Elsefind CLI is a Go client for independent archives. The `elsefind` and
+legacy `dirstral` commands share configuration and code. Elsefind runs chat and voice
 workflows over MCP, manages a local MCP server (today: `dir2mcp`), probes
 remote MCP endpoints, prints capability manifests, and offers an interactive
 TUI (Cobra + Bubble Tea) plus a settings editor.
@@ -14,7 +14,7 @@ the MCP protocol boundary** (stdio or streamable-http). It must not import
 
 ## Repository layout
 
-- `cmd/dirstral`: binary entrypoint (`main.go`)
+- `cmd/elsefind`, `cmd/dirstral`: primary and compatibility entrypoints
 - `internal/app`: Cobra root command, subcommands, and the interactive TUI menus/screens
 - `internal/config`: config load/merge/validation (`config.toml`, `.env`/`.env.local`, env vars) with precedence + provenance
 - `internal/settings`: interactive Bubble Tea settings editor
@@ -30,7 +30,7 @@ the MCP protocol boundary** (stdio or streamable-http). It must not import
 
 ## Build and test
 
-There is **no Makefile**; use the Go toolchain directly (Go 1.24+).
+There is **no Makefile**; use the Go toolchain directly (Go 1.24.2+).
 
 - Build: `go build ./...`
 - Vet: `go vet ./...`
@@ -65,17 +65,17 @@ Config is resolved with precedence: env var → `.env.local` → `.env` →
 
 ## Subcommands
 
-- `dirstral` (no args): interactive TUI menu (Chat, Voice, MCP Server, Settings, Exit)
-- `dirstral chat`: chat mode (`--mcp`, `--transport`, `--model`, `--verbose`, `--json`)
-- `dirstral voice`: voice mode (`--mcp`, `--voice`, `--device`, `--mute`, `--elevenlabs-base-url`, `--verbose`)
-- `dirstral server start|status|stop|remote`: manage local `dir2mcp` host / probe remote MCP
-- `dirstral manifest`: print the MCP capability manifest (`--mcp`, `--transport`, `--json`, `--verbose`)
+- `elsefind` (no args): interactive TUI menu (Chat, Voice, MCP Server, Settings, Exit)
+- `elsefind chat`: chat mode (`--mcp`, `--transport`, `--model`, `--verbose`, `--json`)
+- `elsefind voice`: voice mode (`--mcp`, `--voice`, `--device`, `--mute`, `--elevenlabs-base-url`, `--verbose`)
+- `elsefind server start|status|stop|remote`: manage local `dir2mcp` host / probe remote MCP
+- `elsefind manifest`: print the MCP capability manifest (`--mcp`, `--transport`, `--json`, `--verbose`)
+- `elsefind federate` searches configured publishers and runs the local search UI.
 
 ## Releasing
 
-Release artifacts are produced by GoReleaser (`.goreleaser.yml`): project
-`dirstral-cli`, binary `dirstral` from `./cmd/dirstral`, `tar.gz` archives,
-`prerelease: auto`. Tag a commit on `main` to cut a release.
+GoReleaser packages both executables in each `tar.gz` archive. New archives
+use the `elsefind-cli` project name. Older releases retain their original names.
 
 ## Working conventions
 
@@ -101,8 +101,8 @@ Release artifacts are produced by GoReleaser (`.goreleaser.yml`): project
 ## Known gotchas
 
 - No Makefile: use raw `go` commands (and `golangci-lint` for lint).
-- Running `dirstral` with no subcommand launches the interactive TUI menu, not
-  usage text; use `dirstral --help` / `dirstral <cmd> --help` for help (Cobra).
+- Running `elsefind` with no subcommand opens the interactive TUI menu.
+  Use `elsefind --help` or `elsefind <cmd> --help` for usage.
 - `server start` needs a `dir2mcp` binary on `PATH`; otherwise it falls back to
   `go run ./cmd/dir2mcp` from a sibling checkout, and fails if neither exists.
 - `mcp.transport` must be exactly `streamable-http` or `stdio`.

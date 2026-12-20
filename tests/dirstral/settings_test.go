@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dirstral/dirstral-cli/internal/config"
+	"github.com/elsefind/elsefind-cli/internal/config"
 	"github.com/joho/godotenv"
 )
 

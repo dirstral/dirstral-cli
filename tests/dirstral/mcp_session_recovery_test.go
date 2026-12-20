@@ -9,8 +9,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/dirstral/dirstral-cli/internal/mcp"
-	"github.com/dirstral/dirstral-cli/internal/protocol"
+	"github.com/elsefind/elsefind-cli/internal/mcp"
+	"github.com/elsefind/elsefind-cli/internal/protocol"
 )
 
 func reportHandlerErr(ch chan error, format string, args ...any) {

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dirstral/dirstral-cli/internal/voice"
+	"github.com/elsefind/elsefind-cli/internal/voice"
 )
 
 func TestVoiceRunFailsFastWithoutAudioPrereqs(t *testing.T) {

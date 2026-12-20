@@ -16,7 +16,7 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/dirstral/dirstral-cli/internal/federation"
+	"github.com/elsefind/elsefind-cli/internal/federation"
 	"github.com/spf13/cobra"
 )
 
@@ -132,7 +132,7 @@ func serveFederation(ctx context.Context, c *federation.Coordinator, addr string
 		ReadTimeout: 10 * time.Second, WriteTimeout: 75 * time.Second, IdleTimeout: 30 * time.Second,
 		BaseContext: func(net.Listener) context.Context { return ctx },
 	}
-	if _, err := fmt.Fprintf(out, "Dirstral search at http://%s/\n", ln.Addr()); err != nil {
+	if _, err := fmt.Fprintf(out, "Elsefind search at http://%s/\n", ln.Addr()); err != nil {
 		_ = ln.Close()
 		return err
 	}

@@ -15,9 +15,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dirstral/dirstral-cli/internal/app"
-	"github.com/dirstral/dirstral-cli/internal/federation"
-	"github.com/dirstral/dirstral-cli/internal/protocol"
+	"github.com/elsefind/elsefind-cli/internal/app"
+	"github.com/elsefind/elsefind-cli/internal/federation"
+	"github.com/elsefind/elsefind-cli/internal/protocol"
 )
 
 func peerFile(t *testing.T, urls ...string) string {
@@ -226,6 +226,11 @@ func TestFederationLocalAPI(t *testing.T) {
 	url := archivePeer(t, 0, func() map[string]any { return shareResults(0, "ветер") })
 	c := searcher(t, time.Second, url)
 	handler := app.FederationHandler(c, addr)
+	page := httptest.NewRecorder()
+	handler.ServeHTTP(page, httptest.NewRequest("GET", "http://"+addr+"/", nil))
+	if page.Code != 200 || !strings.Contains(page.Body.String(), "<title>Elsefind | Archive search</title>") {
+		t.Fatal("expected the Elsefind search UI")
+	}
 	w := httptest.NewRecorder()
 	handler.ServeHTTP(w, httptest.NewRequest("GET", "http://"+addr+"/api/peers", nil))
 	if w.Code != 200 || !strings.Contains(w.Body.String(), "p0") || strings.Contains(w.Body.String(), "ARCHIVE") || strings.Contains(w.Body.String(), url) {

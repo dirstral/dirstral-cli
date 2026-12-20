@@ -11,28 +11,29 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dirstral/dirstral-cli/internal/chat"
-	"github.com/dirstral/dirstral-cli/internal/config"
-	"github.com/dirstral/dirstral-cli/internal/host"
-	"github.com/dirstral/dirstral-cli/internal/mcp"
-	"github.com/dirstral/dirstral-cli/internal/settings"
-	"github.com/dirstral/dirstral-cli/internal/voice"
+	"github.com/elsefind/elsefind-cli/internal/chat"
+	"github.com/elsefind/elsefind-cli/internal/config"
+	"github.com/elsefind/elsefind-cli/internal/host"
+	"github.com/elsefind/elsefind-cli/internal/mcp"
+	"github.com/elsefind/elsefind-cli/internal/settings"
+	"github.com/elsefind/elsefind-cli/internal/voice"
 	"github.com/spf13/cobra"
 )
 
-func Execute() error {
+// Execute shares the same commands and config between Elsefind and its legacy entrypoint.
+func Execute(name string) error {
 	cfg, err := config.Load()
 	if err != nil {
 		return err
 	}
-	root := newRootCommand(cfg)
+	root := newRootCommand(name, cfg)
 	return root.Execute()
 }
 
-func newRootCommand(cfg config.Config) *cobra.Command {
+func newRootCommand(name string, cfg config.Config) *cobra.Command {
 	root := &cobra.Command{
-		Use:   "dirstral",
-		Short: "Terminal-first MCP coding companion",
+		Use:   name,
+		Short: "Elsefind searches independent archives and manages local dir2mcp servers",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			for {
 				result, err := RunMenu(screenStart)
@@ -126,7 +127,7 @@ func BuildModeFeedback(mode string, err error) ModeFeedback {
 	if err == nil {
 		return ModeFeedback{
 			Message:  fmt.Sprintf("%s closed", mode),
-			Recovery: fmt.Sprintf("Select %s again to continue, or choose Exit to leave Dirstral.", mode),
+			Recovery: fmt.Sprintf("Select %s again to continue, or choose Exit to leave Elsefind.", mode),
 		}
 	}
 	if errors.Is(err, context.Canceled) {

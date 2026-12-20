@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dirstral/dirstral-cli/internal/host"
-	"github.com/dirstral/dirstral-cli/internal/protocol"
+	"github.com/elsefind/elsefind-cli/internal/host"
+	"github.com/elsefind/elsefind-cli/internal/protocol"
 )
 
 func TestSmokeServerLifecycleWithFakeDir2MCP(t *testing.T) {

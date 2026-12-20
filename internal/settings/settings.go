@@ -1,4 +1,4 @@
-// Package settings provides an interactive TUI for editing dirstral configuration.
+// Package settings provides an interactive TUI for editing Elsefind configuration.
 package settings
 
 import (
@@ -7,12 +7,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dirstral/dirstral-cli/internal/config"
-	"github.com/dirstral/dirstral-cli/internal/host"
-	"github.com/dirstral/dirstral-cli/internal/ui"
 	"github.com/charmbracelet/bubbles/textinput"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
+	"github.com/elsefind/elsefind-cli/internal/config"
+	"github.com/elsefind/elsefind-cli/internal/host"
+	"github.com/elsefind/elsefind-cli/internal/ui"
 )
 
 // viewState tracks the current interaction mode.
@@ -525,7 +525,7 @@ func (m model) View() string {
 	panelWidth := settingsPanelWidth(viewWidth, contentWidth)
 
 	title := settingsTitleStyle.MaxWidth(contentWidth).Render("Settings")
-	intro := settingsMutedStyle.MaxWidth(contentWidth).Render("Edit config and API defaults for Dirstral.")
+	intro := settingsMutedStyle.MaxWidth(contentWidth).Render("Edit config and API defaults for Elsefind.")
 	header := joinVerticalNonEmpty(
 		lipgloss.Center,
 		lipgloss.PlaceHorizontal(panelWidth, lipgloss.Center, title),

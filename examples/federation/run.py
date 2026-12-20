@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run three independent dir2mcp servers and a Dirstral search UI on loopback.
+"""Run three independent dir2mcp servers and an Elsefind search UI on loopback.
 
 Use --check for an end-to-end acceptance run. To host one publisher separately,
 set its WIRE_TOKEN, PORT_TOKEN or MARINE_TOKEN and pass --node, --tls-cert and
@@ -213,7 +213,7 @@ def launch_coordinator(args, root, nodes, cleanup):
     config.write_text(json.dumps(dict(peers=peers)), encoding="utf-8")
     addr = f"127.0.0.1:{args.port}"
     url = f"http://{addr}"
-    proc = subprocess.Popen([args.dirstral, "federate", "--peers", str(config), "--listen", addr],
+    proc = subprocess.Popen([args.elsefind, "federate", "--peers", str(config), "--listen", addr],
                             env=env, cwd=root, stdin=subprocess.DEVNULL)
     cleanup.callback(stop, proc)
     end = time.monotonic() + 15
@@ -322,7 +322,8 @@ def main():
     parser.add_argument("--check", action="store_true", help="run acceptance checks and stop")
     parser.add_argument("--control", type=Path, help="path for new local control file")
     parser.add_argument("--dir2mcp", default="dir2mcp")
-    parser.add_argument("--dirstral", default="dirstral")
+    parser.add_argument("--elsefind", "--dirstral", metavar="PATH",
+                        help="coordinator binary (default: elsefind, then dirstral)")
     parser.add_argument("--node", choices=ARCHIVES, help="host a single archive using its *_TOKEN")
     parser.add_argument("--port", type=int, default=8090)
     parser.add_argument("--tls-cert", type=Path)
@@ -336,14 +337,16 @@ def main():
         parser.error("use --tls-cert and --tls-key together, only with --node")
     if not 1 <= args.port <= 65535:
         parser.error("port must be 1..65535")
-    for name in (["dir2mcp"] if args.node else ["dir2mcp", "dirstral"]):
+    if not args.node and args.elsefind is None:
+        args.elsefind = shutil.which("elsefind") or "dirstral"
+    for name in (["dir2mcp"] if args.node else ["dir2mcp", "elsefind"]):
         binary = shutil.which(getattr(args, name))
         if not binary:
             parser.error(f"provide a {name} build with federation support using --{name}")
         setattr(args, name, str(Path(binary).resolve()))
     signal.signal(signal.SIGTERM, signal.default_int_handler)
     try:
-        with tempfile.TemporaryDirectory(prefix="dirstral-") as work, contextlib.ExitStack() as cleanup:
+        with tempfile.TemporaryDirectory(prefix="elsefind-") as work, contextlib.ExitStack() as cleanup:
             run(args, Path(work).resolve(), cleanup)
     except KeyboardInterrupt:
         if args.check:

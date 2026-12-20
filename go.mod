@@ -1,4 +1,4 @@
-module github.com/dirstral/dirstral-cli
+module github.com/elsefind/elsefind-cli
 
 go 1.24.2
 

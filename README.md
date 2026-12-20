@@ -1,21 +1,34 @@
-# dirstral-cli
+# Elsefind CLI
 
-Terminal orchestrator/client UX for Dirstral MCP servers.
+Search independently hosted archives from one terminal. Each publisher runs
+`dir2mcp`, controls which files are searchable and sets its own access limits.
+Elsefind combines the permitted excerpts and keeps their citations.
 
-## Scope
+The CLI also supports chat, voice, server management and settings. It talks
+to servers over MCP using stdio or HTTP. The standalone client must keep
+server implementation internals out of its dependencies.
 
-`dirstral-cli` is a standalone client/orchestrator. It may:
-- start/probe/manage compatible MCP servers
-- connect over stdio/HTTP
-- provide chat/voice workflows and settings UX
+## Build from source
 
-It must not import `dir2mcp` implementation internals.
-Composition is over MCP protocol boundaries only.
+From this checkout, build both command names with Go 1.24.2 or newer.
+
+```sh
+mkdir -p bin
+go build -o ./bin/ ./cmd/elsefind ./cmd/dirstral
+export PATH="$PWD/bin:$PATH"
+elsefind --help
+```
+
+Run `elsefind` to open the interactive menu. Existing scripts can keep using
+`dirstral`. Both names use the same commands, `DIRSTRAL_*` environment
+variables, and `dirstral` directory under the OS user configuration directory
+(typically `~/.config/dirstral` on Linux). Leave existing configuration and
+credentials in place. The server command remains `dir2mcp`.
 
 ## Federated search
 
 Use the `federate` command with publishers that implement
-[Dirstral search shares v1](https://github.com/dirstral/dirstral-spec/tree/main/spec/shares/v1).
+[Elsefind search shares v1](https://github.com/elsefind/elsefind-spec/tree/main/spec/shares/v1).
 Every publisher receives the terms of a search that includes it. Only select
 trusted peers and keep the peer configuration under operator control.
 Use the loopback UI on a trusted single-user machine. Local processes can
@@ -30,12 +43,14 @@ Go 1.26.12+ and Python 3.8+, run from this directory:
 ```sh
 mkdir -p ../bin
 (cd ../dir2mcp && go build -o ../bin/dir2mcp ./cmd/dir2mcp)
-go build -o ../bin/dirstral ./cmd/dirstral
+go build -o ../bin/elsefind ./cmd/elsefind
 export PATH="$PWD/../bin:$PATH"
 python3 examples/federation/run.py --check
 python3 examples/federation/run.py
 ```
 
+The runner looks for `elsefind` first and falls back to `dirstral`. Use
+`--elsefind PATH` or the original `--dirstral PATH` to select an explicit binary.
 The `--check` run exits with a nonzero status on failure or interruption.
 Run without `--check` to leave the demo running for interactive use.
 
@@ -86,9 +101,9 @@ publisher's certificate and listener. Provide the three secrets through the
 environment. The coordinator accepts up to 32 publishers.
 
 ```sh
-dirstral federate --peers peers.json --json 'port expansion hearing'
-dirstral federate --peers peers.json --across wire,port --k 5 'winter construction pause'
-dirstral federate --peers peers.json --listen 127.0.0.1:8090
+elsefind federate --peers peers.json --json 'port expansion hearing'
+elsefind federate --peers peers.json --across wire,port --k 5 'winter construction pause'
+elsefind federate --peers peers.json --listen 127.0.0.1:8090
 ```
 
 The coordinator requests candidates in parallel with a five-second timeout

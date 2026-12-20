@@ -3,7 +3,7 @@ package test
 import (
 	"testing"
 
-	"github.com/dirstral/dirstral-cli/internal/mcp"
+	"github.com/elsefind/elsefind-cli/internal/mcp"
 )
 
 func TestCitationLines(t *testing.T) {

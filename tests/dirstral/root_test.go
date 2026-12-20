@@ -10,10 +10,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dirstral/dirstral-cli/internal/app"
-	"github.com/dirstral/dirstral-cli/internal/config"
-	"github.com/dirstral/dirstral-cli/internal/host"
-	"github.com/dirstral/dirstral-cli/internal/protocol"
+	"github.com/elsefind/elsefind-cli/internal/app"
+	"github.com/elsefind/elsefind-cli/internal/config"
+	"github.com/elsefind/elsefind-cli/internal/host"
+	"github.com/elsefind/elsefind-cli/internal/protocol"
 )
 
 func TestBuildVoiceOptionsPrefersFlags(t *testing.T) {
