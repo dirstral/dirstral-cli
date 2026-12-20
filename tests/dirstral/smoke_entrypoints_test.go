@@ -12,12 +12,7 @@ import (
 // Both entrypoints must work with existing installations. Checking the flag
 // defaults exercises config loading without starting a server.
 func TestSmokeElsefindAndLegacyCommand(t *testing.T) {
-	bin := t.TempDir()
-	build := exec.CommandContext(t.Context(), "go", "build", "-o", bin, "../../cmd/elsefind", "../../cmd/dirstral")
-	if out, err := build.CombinedOutput(); err != nil {
-		t.Fatalf("build entrypoints: %v\n%s", err, out)
-	}
-
+	bin := buildEntryPoints(t)
 	setTestConfigDir(t)
 	t.Setenv("APPDATA", t.TempDir())
 	t.Setenv("DIRSTRAL_HOST_LISTEN", "")
@@ -50,4 +45,14 @@ func TestSmokeElsefindAndLegacyCommand(t *testing.T) {
 			}
 		}
 	}
+}
+
+func buildEntryPoints(t *testing.T) string {
+	t.Helper()
+	bin := t.TempDir()
+	build := exec.CommandContext(t.Context(), "go", "build", "-o", bin, "../../cmd/elsefind", "../../cmd/dirstral")
+	if out, err := build.CombinedOutput(); err != nil {
+		t.Fatalf("build entrypoints: %v\n%s", err, out)
+	}
+	return bin
 }
