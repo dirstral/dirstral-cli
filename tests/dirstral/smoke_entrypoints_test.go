@@ -33,6 +33,12 @@ func TestSmokeElsefindAndLegacyCommand(t *testing.T) {
 		if runtime.GOOS == "windows" {
 			exe += ".exe"
 		}
+		for _, arg := range []string{"version", "--version"} {
+			out, err := exec.CommandContext(t.Context(), exe, arg).CombinedOutput()
+			if err != nil || !strings.HasPrefix(string(out), name+" version 0.0.0-dev") {
+				t.Fatalf("%s %s: %v, output %q", name, arg, err, out)
+			}
+		}
 		cmd := exec.CommandContext(t.Context(), exe, "server", "start", "--help")
 		cmd.Dir = bin
 		out, err := cmd.CombinedOutput()

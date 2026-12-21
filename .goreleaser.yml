@@ -1,16 +1,30 @@
 version: 2
 project_name: elsefind-cli
 release:
+  name_template: "Elsefind CLI {{ .Tag }}"
   prerelease: auto
+  mode: keep-existing
 builds:
-  - id: elsefind
+  - &cli
+    id: elsefind
     main: ./cmd/elsefind
     binary: elsefind
-  - id: dirstral
+    env: ["CGO_ENABLED=0"]
+    goos: [darwin, linux]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w -X github.com/elsefind/elsefind-cli/internal/buildinfo.Version={{ .Version }}
+    mod_timestamp: "{{ .CommitTimestamp }}"
+  - <<: *cli
+    id: dirstral
     main: ./cmd/dirstral
     binary: dirstral
 archives:
   - formats: ["tar.gz"]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
     files:
       - LICENSE
       - README.md
+checksum:
+  name_template: checksums.txt
