@@ -11,6 +11,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/elsefind/elsefind-cli/internal/buildinfo"
 	"github.com/elsefind/elsefind-cli/internal/chat"
 	"github.com/elsefind/elsefind-cli/internal/config"
 	"github.com/elsefind/elsefind-cli/internal/host"
@@ -22,6 +23,13 @@ import (
 
 // Execute shares the same commands and config between Elsefind and its legacy entrypoint.
 func Execute(name string) error {
+	// These commands need no user settings or credentials.
+	if len(os.Args) > 1 {
+		switch os.Args[1] {
+		case "demo", "version", "--version", "-v":
+			return newRootCommand(name, config.Default()).Execute()
+		}
+	}
 	cfg, err := config.Load()
 	if err != nil {
 		return err
@@ -32,8 +40,9 @@ func Execute(name string) error {
 
 func newRootCommand(name string, cfg config.Config) *cobra.Command {
 	root := &cobra.Command{
-		Use:   name,
-		Short: "Elsefind searches independent archives and manages local dir2mcp servers",
+		Use:     name,
+		Version: buildinfo.Version,
+		Short:   "Elsefind searches independent archives and manages local dir2mcp servers",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			for {
 				result, err := RunMenu(screenStart)
@@ -88,11 +97,20 @@ func newRootCommand(name string, cfg config.Config) *cobra.Command {
 		},
 	}
 
+	root.AddCommand(&cobra.Command{
+		Use:   "version",
+		Short: "Print the CLI version",
+		Args:  cobra.NoArgs,
+		Run: func(cmd *cobra.Command, _ []string) {
+			cmd.Printf("%s version %s\n", name, buildinfo.Version)
+		},
+	})
 	root.AddCommand(newChatCommand(cfg))
 	root.AddCommand(newVoiceCommand(cfg))
 	root.AddCommand(newServerCommand(cfg))
 	root.AddCommand(newManifestCommand(cfg))
 	root.AddCommand(newFederateCommand())
+	root.AddCommand(newDemoCommand())
 	return root
 }
 

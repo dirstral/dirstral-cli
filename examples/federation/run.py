@@ -18,10 +18,14 @@ import shutil
 import signal
 import socket
 import subprocess
+import sys
 import tempfile
 import threading
 import time
 import urllib.request
+
+if sys.version_info < (3, 8):
+    raise SystemExit("Install Python 3.8 or newer to run the Elsefind demo.")
 
 ARCHIVES = json.loads(Path(__file__).with_name("archives.json").read_text(encoding="utf-8"))
 CANARY = "zirconmarigold"
@@ -155,6 +159,9 @@ model:
                     "--config", str(config), "--state-dir", str(self.root / "state"),
                     "--non-interactive", "--json"]
         self.command = self.cli + ["up", "--foreground", "--listen", self.addr] + tls
+        # The local demo already reports readiness and errors for each publisher.
+        # Keep low-level indexing logs available to standalone node operators.
+        self.stderr = None if args.node else subprocess.DEVNULL
 
     def close(self):
         stop(self.proc)
@@ -167,13 +174,13 @@ model:
         status = self.root / "state" / "corpus.json"
         self.last_snapshot = status.stat().st_mtime_ns if status.exists() else None
         self.proc = subprocess.Popen(self.command, cwd=self.root, env=self.env,
-                                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
+                                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=self.stderr)
 
     def wait_ready(self):
         end = time.monotonic() + 60
         while time.monotonic() < end:
             if self.proc.poll() is not None:
-                raise RuntimeError(f"{self.id} publisher exited ({self.proc.returncode})")
+                raise RuntimeError(f"{self.id} publisher exited ({self.proc.returncode}). Check that dir2mcp supports search shares.")
             snapshot = self.root / "state" / "corpus.json"
             if not snapshot.exists() or snapshot.stat().st_mtime_ns == self.last_snapshot:
                 time.sleep(.2)
@@ -214,7 +221,7 @@ def launch_coordinator(args, root, nodes, cleanup):
     addr = f"127.0.0.1:{args.port}"
     url = f"http://{addr}"
     proc = subprocess.Popen([args.elsefind, "federate", "--peers", str(config), "--listen", addr],
-                            env=env, cwd=root, stdin=subprocess.DEVNULL)
+                            env=env, cwd=root, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
     cleanup.callback(stop, proc)
     end = time.monotonic() + 15
     while time.monotonic() < end:
@@ -295,6 +302,7 @@ def run(args, root, cleanup):
     proc, url = launch_coordinator(args, root, nodes, cleanup)
     if args.check:
         return check(url, nodes)
+    print('Try searching for "North Sea offshore wind" and open "Winter construction pause" to compare sources.', flush=True)
     control = args.control or root / "control"
     control.touch(mode=0o600, exist_ok=False)
     print(f"Write 'wire revoked', 'port offline', 'marine limited' or 'reset' to {control}", flush=True)
@@ -315,6 +323,14 @@ def run(args, root, cleanup):
             last = cmd
         time.sleep(.2)
     raise RuntimeError("coordinator exited unexpectedly")
+
+
+def interrupt_demo(*_):
+    # A terminal interrupt may reach both this process and its CLI wrapper.
+    # A second signal during cleanup must not strand any publisher.
+    signal.signal(signal.SIGINT, signal.SIG_IGN)
+    signal.signal(signal.SIGTERM, signal.SIG_IGN)
+    raise KeyboardInterrupt
 
 
 def main():
@@ -344,13 +360,22 @@ def main():
         if not binary:
             parser.error(f"provide a {name} build with federation support using --{name}")
         setattr(args, name, str(Path(binary).resolve()))
-    signal.signal(signal.SIGTERM, signal.default_int_handler)
+    if not args.node:
+        try:
+            socket.create_server(("127.0.0.1", args.port)).close()
+        except OSError:
+            parser.error(f"Cannot bind 127.0.0.1:{args.port}. Choose another port with --port.")
+        print("Starting three synthetic archives on this computer...", flush=True)
+    signal.signal(signal.SIGINT, interrupt_demo)
+    signal.signal(signal.SIGTERM, interrupt_demo)
     try:
         with tempfile.TemporaryDirectory(prefix="elsefind-") as work, contextlib.ExitStack() as cleanup:
             run(args, Path(work).resolve(), cleanup)
     except KeyboardInterrupt:
         if args.check:
             raise SystemExit(130) from None
+    except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+        raise SystemExit(f"Could not run the demo: {exc}") from None
 
 
 if __name__ == "__main__":

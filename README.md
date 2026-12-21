@@ -8,6 +8,30 @@ The CLI also supports chat, voice, server management and settings. It talks
 to servers over MCP using stdio or HTTP. The standalone client must keep
 server implementation internals out of its dependencies.
 
+## Try it locally
+
+On macOS or Linux with Homebrew, install the CLI, server and Python together.
+
+```sh
+brew install elsefind/tap/elsefind
+elsefind demo
+```
+
+If Homebrew asks you to trust the tap, review
+[the formulas](https://github.com/elsefind/homebrew-tap), run
+`brew trust elsefind/tap` and repeat the install command.
+
+Open [127.0.0.1:8090](http://127.0.0.1:8090) and search for **North Sea
+offshore wind**. Choose **Winter construction pause** to compare sources.
+Press Ctrl-C to stop the three local servers and clear the demo data.
+No API keys, model downloads or archive credentials are needed.
+
+For a manual install, extract the [CLI archive](https://github.com/elsefind/elsefind-cli/releases/latest)
+for your OS and architecture. Put `elsefind` on your PATH. The archive also
+includes the legacy `dirstral` executable. For the demo, install Python 3.8+
+as `python3` and put [dir2mcp v0.12.0 or newer](https://github.com/elsefind/dir2mcp/releases/latest)
+beside `elsefind` or on your PATH. Check the installed CLI with `elsefind version`.
+
 ## Build from source
 
 From this checkout, build both command names with Go 1.24.2 or newer.
@@ -35,29 +59,14 @@ Use the loopback UI on a trusted single-user machine. Local processes can
 spend your grants. Do not expose it through a public proxy. The browser API
 requires an explicit, nonempty list of peer IDs in `across`.
 
-### Try three archives
+### Test the three archives
 
-With this checkout and a sibling dir2mcp checkout supporting search shares v1,
-Go 1.26.12+ and Python 3.8+, run from this directory:
-
-```sh
-mkdir -p ../bin
-(cd ../dir2mcp && go build -o ../bin/dir2mcp ./cmd/dir2mcp)
-go build -o ../bin/elsefind ./cmd/elsefind
-export PATH="$PWD/../bin:$PATH"
-python3 examples/federation/run.py --check
-python3 examples/federation/run.py
-```
-
-The runner looks for `elsefind` first and falls back to `dirstral`. Use
-`--elsefind PATH` or the original `--dirstral PATH` to select an explicit binary.
-The `--check` run exits with a nonzero status on failure or interruption.
-Run without `--check` to leave the demo running for interactive use.
-
-Open [the local coordinator](http://127.0.0.1:8090). Search for **North Sea
-offshore wind**. Expand **Winter construction pause** to compare the same
-bulletin from two publishers. Deselect a publisher and repeat. A selected
-peer that cannot respond produces an explicit partial result.
+Run `elsefind demo --check` to test search, citations and access controls.
+It exits with a nonzero status on failure or interruption. Use
+`--dir2mcp PATH` for a specific server build and `--port 8091` if port
+8090 is in use. Run `elsefind demo` without `--check` to explore the UI.
+Deselect a publisher and repeat your search. A selected peer that cannot
+respond produces an explicit partial result.
 
 Three real servers index separate synthetic collections. They have separate
 state, credentials and local test embedding services. The embedding function

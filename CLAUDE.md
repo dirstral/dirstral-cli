@@ -72,8 +72,14 @@ Config is resolved with precedence: env var → `.env.local` → `.env` →
 - `elsefind manifest`: print the MCP capability manifest (`--mcp`, `--transport`, `--json`, `--verbose`)
 - `elsefind federate` searches configured publishers and runs the local search UI.
 
+- `elsefind demo` runs the embedded three-publisher example with Python 3.8+
+  and dir2mcp v0.12.0+. Run `elsefind demo --check` for a noninteractive check.
+- `elsefind version` and `elsefind --version` print the build version.
+
 ## Releasing
 
+Tag the tested main commit with `vMAJOR.MINOR.PATCH`. The release workflow checks
+the tag, tests the CLI and publishes macOS and Linux archives plus checksums.
 GoReleaser packages both executables in each `tar.gz` archive. New archives
 use the `elsefind-cli` project name. Older releases retain their original names.
 
